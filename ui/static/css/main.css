@@ -1,0 +1,371 @@
+/* Modern Foodiary UI - Light Beige with Pastel Accents */
+
+:root {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --surface-2: #faf7f2;
+  --text: #3d3a35;
+  --text-muted: #7b756b;
+  --primary: #8bd0a8;
+  --primary-600: #64c596;
+  --primary-700: #3bb17d;
+  --danger: #e65f5f;
+  --border: #e6e1d9;
+  --accent: #f4c995;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Base */
+body {
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color: var(--text);
+  background: radial-gradient(
+      1200px 600px at 20% -10%,
+      #fffaf1 0%,
+      var(--bg) 50%
+    ),
+    radial-gradient(
+      1200px 600px at 80% 110%,
+      #fff7eb 0%,
+      var(--bg) 40%
+    );
+}
+
+/* Layout */
+header,
+nav,
+main,
+footer {
+  padding: 0 24px;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 242, 0.8),
+    rgba(250, 247, 242, 0.6)
+  );
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+h1 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+h1 a::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background-image: url("/static/img/logo.png");
+  background-size: cover;
+  border-radius: 8px;
+}
+
+nav {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.9),
+    rgba(255, 253, 249, 0.7)
+  );
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+nav form button {
+  color: var(--primary);
+}
+
+main {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+/* 3D pressable buttons */
+a.button,
+input[type="submit"],
+button.button,
+nav form button {
+  background: var(--primary);
+  color: #0f1a14;
+  border: 1px solid #6fbf97; /* darker edge for 3D */
+  border-bottom: 3px solid #57ac83; /* bottom edge */
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.05s ease, filter 0.1s ease;
+  cursor: pointer;
+}
+
+a.button:hover,
+input[type="submit"]:hover,
+button.button:hover,
+nav form button:hover {
+  filter: brightness(1.02);
+}
+
+a.button:active,
+input[type="submit"]:active,
+button.button:active,
+nav form button:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px; /* less bottom edge to simulate press */
+}
+
+/* Forms */
+form div {
+  margin-bottom: 18px;
+}
+
+form div:last-child {
+  border-top: 1px dashed var(--border);
+  padding-top: 18px;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  border-color: var(--primary-600);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+  display: block;
+  margin-top: 6px;
+}
+
+.error + textarea,
+.error + input {
+  border-color: var(--danger) !important;
+}
+
+/* Cards */
+.restaurant,
+.card {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.restaurant pre {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.metadata {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metadata strong {
+  color: var(--text);
+  font-size: large;
+}
+
+.metadata time {
+  color: var(--text-muted);
+}
+
+.details {
+  padding: 0px 16px 12px 16px;
+}
+
+/* Flash & error banners */
+div.flash {
+  color: #0f1a14;
+  font-weight: 700;
+  background: var(--primary);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #6fbf97;
+}
+
+div.error {
+  color: #fff;
+  background: #e65f5f;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #d85555;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 16px;
+}
+
+th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Ensure links inside table headers inherit the header styles and don't get default link colors */
+/* Made more specific and added !important so other link rules won't override the header styling */
+table th a,
+table thead th a,
+th a,
+th a:link,
+th a:visited {
+  color: inherit !important;
+  text-decoration: none !important;
+  font-weight: inherit !important;
+}
+
+table th a:hover,
+table th a:focus,
+th a:hover,
+th a:focus {
+  color: inherit !important;
+  text-decoration: underline !important; /* subtle feedback on hover/focus while keeping header color */
+}
+
+tr {
+  border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(2n) {
+  background: rgba(60, 50, 40, 0.03);
+}
+
+th:last-child,
+td:last-child {
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px 24px;
+  background: linear-gradient(180deg, rgba(250, 247, 242, 0.9), rgba(250, 247, 242, 0.7));
+}
+
+/* Utility */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  header .container,
+  nav .container {
+    padding: 14px 0;
+  }
+
+  .container {
+    max-width: 100%;
+  }
+}

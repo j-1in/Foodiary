@@ -1,0 +1,17 @@
+services:
+  test-db:
+    image: mysql:9.5
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TEST_MYSQL_ROOT_PASSWORD?Variable not set}
+      MYSQL_DATABASE: ${TEST_MYSQL_DATABASE?Variable not set}
+      MYSQL_USER: ${TEST_MYSQL_USER?Variable not set}
+      MYSQL_PASSWORD: ${TEST_MYSQL_PASSWORD?Variable not set}
+    ports:
+      - "3308:3306"
+      # - "${TEST_DB_PORT?Variable not set}:${TEST_DB_PORT?Variable not set}"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "${TEST_MYSQL_USER}", "-p${TEST_MYSQL_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

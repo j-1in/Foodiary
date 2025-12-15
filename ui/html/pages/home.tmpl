@@ -1,0 +1,92 @@
+{{ define "title" }}Home{{ end }}
+
+{{ define "main" }}
+  <h2>Restaurants</h2>
+
+  {{ if .Restaurants }}
+    <table>
+      <thead>
+        <tr>
+          <th>
+            {{ $col := "name" }}
+            {{ if eq .Sort $col }}
+              {{ if eq .Dir "desc" }}
+                <!-- When currently descending, next click should go to ascending -->
+                <a href="?sort={{ $col }}&dir=asc">Name <span class="sort-icon sort-active">▾</span></a>
+              {{ else if eq .Dir "asc" }}
+                <!-- When currently ascending, next click should reset (no sort) -->
+                <a href="?">Name <span class="sort-icon sort-active">▴</span></a>
+              {{ else }}
+                <!-- When active column but no dir (unlikely), set to descending -->
+                <a href="?sort={{ $col }}&dir=desc">Name <span class="sort-icon">-</span></a>
+              {{ end }}
+            {{ else }}
+              <!-- When not sorted by this column, first click sets descending -->
+              <a href="?sort={{ $col }}&dir=desc">Name <span class="sort-icon">-</span></a>
+            {{ end }}
+          </th>
+
+          <th>
+            {{ $col := "location" }}
+            {{ if eq .Sort $col }}
+              {{ if eq .Dir "desc" }}
+                <a href="?sort={{ $col }}&dir=asc">Location <span class="sort-icon sort-active">▾</span></a>
+              {{ else if eq .Dir "asc" }}
+                <a href="?">Location <span class="sort-icon sort-active">▴</span></a>
+              {{ else }}
+                <a href="?sort={{ $col }}&dir=desc">Location <span class="sort-icon">-</span></a>
+              {{ end }}
+            {{ else }}
+              <a href="?sort={{ $col }}&dir=desc">Location <span class="sort-icon">-</span></a>
+            {{ end }}
+          </th>
+
+          <th>
+            {{ $col := "rating" }}
+            {{ if eq .Sort $col }}
+              {{ if eq .Dir "desc" }}
+                <a href="?sort={{ $col }}&dir=asc">Rating <span class="sort-icon sort-active">▾</span></a>
+              {{ else if eq .Dir "asc" }}
+                <a href="?">Rating <span class="sort-icon sort-active">▴</span></a>
+              {{ else }}
+                <a href="?sort={{ $col }}&dir=desc">Rating <span class="sort-icon">-</span></a>
+              {{ end }}
+            {{ else }}
+              <a href="?sort={{ $col }}&dir=desc">Rating <span class="sort-icon">-</span></a>
+            {{ end }}
+          </th>
+
+          <th>
+            {{ $col := "created" }}
+            {{ if eq .Sort $col }}
+              {{ if eq .Dir "desc" }}
+                <a href="?sort={{ $col }}&dir=asc">Created <span class="sort-icon sort-active">▾</span></a>
+              {{ else if eq .Dir "asc" }}
+                <a href="?">Created <span class="sort-icon sort-active">▴</span></a>
+              {{ else }}
+                <a href="?sort={{ $col }}&dir=desc">Created <span class="sort-icon">-</span></a>
+              {{ end }}
+            {{ else }}
+              <a href="?sort={{ $col }}&dir=desc">Created <span class="sort-icon">-</span></a>
+            {{ end }}
+          </th>
+
+          <th>ID</th>
+        </tr>
+      </thead>
+      <tbody>
+      {{ range .Restaurants }}
+        <tr>
+          <td><a href='/restaurant/view/{{.ID}}'>{{ .Name }}</a></td>
+          <td>{{ .Location }}</td>
+          <td>{{ .Rating }}</td>
+          <td>{{ humanDate .Created }}</td>
+          <td>#{{ .ID }}</td>
+        </tr>
+      {{ end }}
+      </tbody>
+    </table>
+  {{ else }}
+    <p>No restaurants yet. Add your first!</p>
+  {{ end }}
+{{ end }}

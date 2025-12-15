@@ -1,0 +1,22 @@
+{{ define "title" }}Restaurant #{{ .Restaurant.ID }}{{ end }}
+
+{{ define "main" }}
+  {{ with .Restaurant }}
+    <div class="restaurant">
+      <div class="metadata">
+        <strong>{{ .Name }}</strong>
+        <span>#{{ .ID }}</span>
+      </div>
+      <div class="details">
+        <p><strong>Location:</strong> {{ .Location }}</p>
+        <p><strong>Rating:</strong> {{ .Rating }}</p>
+      </div>
+      {{ if .Notes }}
+        <pre><code>{{ .Notes }}</code></pre>
+      {{ end }}
+      <div class="metadata">
+        <time>Created: {{ humanDate .Created }}</time>
+      </div>
+    </div>
+  {{ end }}
+{{ end }}
